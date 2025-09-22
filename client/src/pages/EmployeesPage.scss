@@ -1,0 +1,121 @@
+@import "../variables";
+
+.employees-page {
+  padding: $spacing-md;
+  font-family: $font-family-primary;
+  color: $gray-700;
+
+  h1 {
+    font-size: $font-size-xxl;
+    margin-bottom: $spacing-lg;
+    color: $gray-950;
+  }
+
+  .search-container {
+    margin-bottom: $spacing-md;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .MuiTextField-root {
+      background-color: $gray-100;
+      border-radius: $border-radius-md;
+      width: 100%;
+      max-width: 400px;
+
+      .MuiInputBase-input {
+        padding: $spacing-sm;
+        text-align: center; // Center the text and placeholder
+      }
+
+      .MuiInputBase-input::placeholder {
+        text-align: center; // Center the placeholder text
+      }
+
+      &:focus {
+        outline-color: $primary-color;
+        border-color: $primary-color;
+      }
+    }
+  }
+
+  .employee-card {
+    background-color: $on-primary-color;
+    border-radius: $border-radius-md;
+    box-shadow: $box-shadow-md;
+    padding: $spacing-md;
+    margin-bottom: $spacing-md;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+
+    header {
+      margin-bottom: $spacing-md;
+
+      .name{
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        .avatar{
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            font-size: $font-size-lg;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: $on-primary-color;
+            font-weight: bold;
+            text-transform: uppercase;
+            background-color: $primary-color;
+        }
+      }
+
+      p {
+        font-size: $font-size-md;
+        color: $gray-600;
+        margin: 0; // Remove default margin
+      }
+    }
+
+    .employee-sales {
+      .apexcharts-canvas {
+        .apexcharts-legend {
+          display: none;
+        }
+        .apexcharts-xaxis-label,
+        .apexcharts-yaxis-label {
+          font-size: $font-size-md; // Increase font size
+          font-weight: 400; // Less bold
+        }
+        .apexcharts-title-text {
+          font-size: $font-size-lg; // Bigger title font size
+        }
+      }
+
+      .apexcharts-toolbar {
+        display: none;
+      }
+    }
+  }
+
+  .loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  @media (max-width: 600px) {
+    padding: $spacing-sm;
+
+    h1 {
+      font-size: $font-size-xl;
+    }
+
+    .employee-card {
+      padding: $spacing-sm;
+      margin-bottom: $spacing-sm;
+    }
+  }
+}

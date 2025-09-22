@@ -1,0 +1,49 @@
+@import "../variables";
+.transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  padding: $spacing-xl;
+  background-color: $gray-100;
+  border-radius: $border-radius-lg;
+  box-shadow: $box-shadow-lg;
+}
+.transaction-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md;
+  background-color: $on-primary-color;
+  border-radius: $border-radius-md;
+  box-shadow: $box-shadow-sm;
+  transition: $transition;
+
+  &:hover {
+    background-color: $secondary-container;
+    box-shadow: $box-shadow-md;
+  }
+
+  .transaction-info {
+    color: $on-primary-color;
+
+    .transaction-header {
+      font-family: $font-family-primary;
+      font-size: $font-size-lg;
+      margin-bottom: $spacing-xs;
+      font-weight: 600;
+      color: $gray-950;
+    }
+    .transaction-date {
+      font-family: $font-family-secondary;
+      font-size: $font-size-md;
+      color: $on-secondary-color;
+      margin-bottom: $spacing-xs;
+    }
+    .transaction-amount {
+      font-family: $font-family-primary;
+      font-size: $font-size-lg;
+      font-weight: bold;
+      color: $accent-color;
+    }
+  }
+}

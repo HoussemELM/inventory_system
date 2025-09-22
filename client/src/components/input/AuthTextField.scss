@@ -1,0 +1,50 @@
+@import "../../variables";
+
+.auth_text_field {
+  width: 100%;
+  height: 3rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid slategray;
+  border-radius: 4px;
+  overflow: hidden;
+
+  .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 3rem;
+    color: slategray;
+    border-right: 1px solid slategray;
+    
+    /* Control icon size */
+    font-size: 1.22rem; // Adjust as needed
+  }
+
+  input {
+    flex: 1; // Fill the remaining space after the icon
+    height: 100%;
+    padding-left: 1rem;
+    font-size: 1rem;
+    border: none;
+    outline: none;
+
+    &::placeholder {
+      color: slategray;
+      font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .icon {
+      width: 2.5rem;
+      font-size: 1.2rem;
+    }
+
+    input {
+      font-size: 0.9rem;
+    }
+  }
+}

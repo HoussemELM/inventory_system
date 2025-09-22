@@ -1,0 +1,44 @@
+@import "../variables.scss";
+.filter-dropdown {
+    width: 200px;
+    padding: 0.5rem 1rem;
+    border: 1px solid #ddd;
+    height: 100%;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    background-color: #ffffff;
+    color: #374151; // Matches $gray-700 for the text color
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  
+    &:hover {
+      border-color: $primary-color;
+      box-shadow: 0 0 5px rgba(67, 56, 202, 0.5); // Slight shadow with primary color
+    }
+  
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 5px rgba(67, 56, 202, 0.5);
+    }
+  
+    option {
+      padding: 0.5rem;
+      background-color: #ffffff;
+      color: #374151;
+      font-size: 1rem;
+  
+      &:hover {
+        background-color: #f9fafb; 
+      }
+    }
+    @media screen and (max-width:600px) {
+    width: 120px;
+    option {
+      padding: 0.4rem;
+      font-size: .9rem;
+    }
+    }
+  }
+  

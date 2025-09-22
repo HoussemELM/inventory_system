@@ -1,0 +1,189 @@
+@import "../variables";
+
+.appbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5rem 2rem;
+  position: relative;
+
+  .current-page {
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+
+  .actions-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .theme-button {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+      background: none;
+      font-size: 1.2rem;
+      color: $primary-color; // Ensure proper color for the icon
+      transition: transform 0.2s;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+
+    .profile-action {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      gap: 0.75rem;
+      position: relative;
+
+      &:hover .profile-menu {
+        visibility: visible;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .info {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+
+        .circle-avatar {
+          width: 2rem;
+          height: 2rem;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: bold;
+          color: $on-primary-color;
+          background-color: $primary-color;
+        }
+
+        .name {
+          font-size: 1rem;
+        }
+      }
+
+      .profile-menu {
+        width: 15rem;
+        height: auto;
+        position: absolute;
+        right: 0;
+        top: calc(100% + 10px);
+        padding: 1rem;
+        border-radius: 10px;
+        background-color: $on-primary-color;
+        box-shadow: 0 0 15px rgba($color: #000000, $alpha: 0.4);
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: visibility 0.2s, opacity 0.3s, transform 0.3s;
+        z-index: 999;
+
+        .theme-section {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0.5rem;
+          width: 100%;
+
+          .title {
+            font-size: 1rem;
+            font-weight: bold;
+          }
+
+          .theme-toggle {
+            display: flex;
+            align-items: center;
+
+            .toggle-button {
+              position: relative;
+              width: 60px;
+              height: 32px;
+              border-radius: 15px;
+              background-color: $on-primary-container-color;
+              cursor: pointer;
+              box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.2);
+
+              input[type="checkbox"] {
+                opacity: 0;
+                width: 100%;
+                height: 100%;
+                cursor: pointer;
+              }
+
+              label {
+                position: absolute;
+                top: 3px;
+                left: 3px;
+                width: 27px;
+                height: 27px;
+                background: linear-gradient(180deg, $primary-color, $on-secondary-container-color);
+                border-radius: 50%;
+                transition: 0.3s;
+              }
+
+              input[type="checkbox"]:checked + label {
+                transform: translateX(24px);
+                background: linear-gradient(180deg, $on-secondary-container-color, $primary-color);
+              }
+            }
+          }
+        }
+
+        button.logout {
+          font-size: 1.2rem;
+          font-weight: 500;
+          width: 100%;
+          border: none;
+          background: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0.5rem;
+          color: red;
+        }
+      }
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    padding: 0.5rem 0.5rem;
+
+    .current-page {
+      font-size: 1.3rem;
+    }
+
+    .actions-bar {
+      gap: 0.7rem;
+
+      .theme-button {
+        width: 2.2rem;
+        height: 2.2rem;
+      }
+
+      .profile-action {
+        .profile-menu {
+          width: 70vw;
+          left: -56vw;
+
+          .theme-section .title {
+            font-size: 1.1rem;
+          }
+        }
+
+        .info .name {
+          display: none;
+        }
+      }
+    }
+  }
+}

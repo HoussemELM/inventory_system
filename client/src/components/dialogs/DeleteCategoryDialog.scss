@@ -1,0 +1,84 @@
+@import "../../variables";
+
+dialog {
+  width: 100%;
+  max-width: 400px;
+  border: none;
+  border-radius: $border-radius-lg;
+  box-shadow: $box-shadow-md;
+  padding: $spacing-md;
+  background-color: $primary-container;
+  color: $on-primary-color;
+  z-index: $z-index-modal;
+  position: relative;
+  
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+  }
+  
+  .dialog-header {
+    font-size: $font-size-lg;
+    font-weight: bold;
+    margin-bottom: $spacing-md;
+  }
+  
+  .dialog-body {
+    font-size: $font-size-md;
+    margin-bottom: $spacing-lg;
+  }
+  
+  .dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: $spacing-sm;
+    
+    button {
+      padding: $spacing-sm $spacing-md;
+      border: none;
+      border-radius: $border-radius-md;
+      cursor: pointer;
+      transition: $transition;
+      
+      &:hover {
+        background-color: $secondary-color;
+        color: $on-secondary-color;
+      }
+      
+      &.confirm {
+        background-color: $primary-color;
+        color: $on-primary-color;
+        
+        &:hover {
+          background-color: darken($primary-color, 10%);
+        }
+      }
+      
+      &.cancel {
+        background-color: $gray-400;
+        color: $on-primary-color;
+        
+        &:hover {
+          background-color: darken($gray-400, 10%);
+        }
+      }
+    }
+  }
+}
+
+// Dark mode styles
+.dark-mode {
+  dialog {
+    background-color: $primary-container;
+    color: $on-primary-color;
+
+    .dialog-footer button.confirm {
+      background-color: $primary-color;
+      color: $on-primary-color;
+    }
+
+    .dialog-footer button.cancel {
+      background-color: $gray-600;
+      color: $on-primary-color;
+    }
+  }
+}

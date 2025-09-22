@@ -1,0 +1,18 @@
+const { getSalesByUserId, getAllSales, getSalesByDate, getSaleSummaryByDate, getAllSaleSummariesByMonth, getAllPurchasesByDate, getAllPurchasesByMonth, getPurchaseSummaryByDate, getAllPurchaseSummaryByMonth, getSalesByMonth, getAllPurchases, addSale, addPurchase } = require("../controllers/DashboardController");
+const { getSalesByDateMiddleware, getAllSaleSummariesByMonthMiddleware, getSalesByUserIdMiddleware, getSaleSummaryByDateMiddleware, getAllPurchasesByDateMiddleware, getAllPurchasesByMonthMiddleware, getPurchaseSummaryByDateMiddleware, getAllPurchaseSummaryByMonthMiddleware, addSaleMiddleware, addPurchaseMiddleware } = require("../middlewares/DashboardMiddleware");
+const { verifyJwt, isAdmin } = require("../middlewares/UserMiddleware");
+const dashboardRouter = require("express").Router();
+dashboardRouter.get("/sales",verifyJwt,isAdmin,getAllSales);
+dashboardRouter.get("/sales/:date",verifyJwt,getSalesByDateMiddleware,getSalesByDate);
+dashboardRouter.get("/sales/user/:userId",verifyJwt,isAdmin,getSalesByUserIdMiddleware,getSalesByUserId);
+dashboardRouter.get("/sales/month/:date",verifyJwt,isAdmin,getSalesByDateMiddleware,getSalesByMonth);
+dashboardRouter.post("/sales/create",verifyJwt,addSaleMiddleware,addSale);
+dashboardRouter.get("/sales/summary/:date",verifyJwt,isAdmin,getSaleSummaryByDateMiddleware,getSaleSummaryByDate);
+dashboardRouter.get("/sales/summary/month/:date",verifyJwt,isAdmin,getAllSaleSummariesByMonthMiddleware,getAllSaleSummariesByMonth);
+dashboardRouter.get("/purchases",verifyJwt,getAllPurchases);
+dashboardRouter.post("/purchases/create",(req,res,next)=>{console.log("post request");next()},verifyJwt,addPurchaseMiddleware,addPurchase);
+dashboardRouter.get("/purchases/:date",verifyJwt,getAllPurchasesByDateMiddleware,getAllPurchasesByDate);
+dashboardRouter.get("/purchases/month/:date",verifyJwt,isAdmin,getAllPurchasesByMonthMiddleware,getAllPurchasesByMonth);
+dashboardRouter.get("/purchases/summary/:date",verifyJwt,isAdmin,getPurchaseSummaryByDateMiddleware,getPurchaseSummaryByDate);
+dashboardRouter.get("/purchases/summary/month/:date",verifyJwt,isAdmin,getAllPurchaseSummaryByMonthMiddleware,getAllPurchaseSummaryByMonth);
+module.exports = dashboardRouter;

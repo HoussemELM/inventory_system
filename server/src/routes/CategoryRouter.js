@@ -1,0 +1,10 @@
+const { getAllCategories, getCategoryById, deleteCategory, createCategory, updateCategory } = require("../controllers/CategoryController");
+const { getCategoryByIdMiddleware, createCategoryMiddleware, updateCategoryMiddleware, deleteCategoryMiddleware } = require("../middlewares/CategoryMiddleware");
+const { verifyJwt } = require("../middlewares/UserMiddleware");
+const categoryRouter = require("express").Router();
+categoryRouter.get("/", verifyJwt,getAllCategories);
+categoryRouter.get("/:id", verifyJwt,getCategoryByIdMiddleware,getCategoryById);
+categoryRouter.post("/create",verifyJwt,createCategoryMiddleware,createCategory);
+categoryRouter.put("/update",verifyJwt,updateCategoryMiddleware,updateCategory);
+categoryRouter.delete("/delete",verifyJwt,deleteCategoryMiddleware,deleteCategory);
+module.exports = categoryRouter;

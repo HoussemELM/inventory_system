@@ -1,0 +1,88 @@
+@import "../variables";
+
+.transactions-table {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.05); // Lighter shadow for subtle depth
+
+  .MuiTableHead-root {
+    background-color: $primary-color; // Primary background for header
+    color: white; // Use white for contrast
+  }
+
+  .MuiTableCell-head {
+    font-weight: 600; // Slightly lighter than bold for a clean look
+    font-size: 1rem; // Reduced font size for better readability
+    padding: 12px 16px;
+    letter-spacing: 0.5px; // Adds slight spacing for a more refined look
+  }
+
+  .MuiTableCell-root {
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 0.95rem; // Smaller, more refined font size
+    color: $gray-700; // Darker gray for better contrast and readability
+    background-color: white; // Cleaner, simpler background color
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+    @media (max-width: 600px) {
+      font-size: 0.85rem;
+      padding: 8px 12px;
+    }
+  }
+
+  .MuiTableRow-root {
+    cursor: pointer;
+    &:nth-of-type(even) {
+      background-color: $gray-200; 
+    }
+
+    &:hover {
+      background-color: $primary-color; 
+
+    }
+  }
+
+  .MuiTableBody-root {
+    .MuiTableCell-root {
+      border-bottom: 1px solid $gray-300; // Subtle border for row separation
+    }
+  }
+
+  .MuiTableRow-root:last-child .MuiTableCell-root {
+    border-bottom: none;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 768px) {
+    .MuiTableCell-head,
+    .MuiTableCell-root {
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .MuiTableCell-head,
+    .MuiTableCell-root {
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+  }
+
+  /* Action Cell Styling (if needed) */
+  .MuiTableCell-action {
+    text-align: center;
+    white-space: nowrap;
+    button {
+      color: $secondary-color;
+      transition: color 0.3s ease;
+      
+      &:hover {
+        color: darken($secondary-color, 10%);
+      }
+    }
+  }
+}

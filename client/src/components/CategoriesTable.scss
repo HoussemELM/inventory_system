@@ -1,0 +1,53 @@
+.category_table {
+    width: 100%;
+    margin: 1.5rem 0;
+    font-family: 'Arial', sans-serif;
+  
+    .MuiTableHead-root {
+      background-color: #f3f4f6;
+    }
+  
+    .MuiTableCell-head {
+      color: #374151;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 12px 16px;
+    }
+  
+    .MuiTableCell-body {
+      padding: 10px 16px;
+      font-size: 1rem;
+      color: #374151;
+  
+      &:first-child {
+        font-weight: 500;
+      }
+    }
+  
+    .MuiTableRow-root:nth-of-type(even) {
+      background-color: #f9fafb;
+    }
+  
+    .MuiTableRow-root:hover {
+      background-color: #e5e7eb;
+    }
+  
+    @media (max-width: 768px) {
+      .MuiTableCell-head,
+      .MuiTableCell-body {
+        padding: 8px;
+        font-size: 0.9rem;
+      }
+    }
+  
+    @media (max-width: 600px) {
+      .MuiTableRow-root {
+        grid-template-columns: 1fr 2fr;
+      }
+  
+      .MuiTableCell-body:last-child {
+        display: none;
+      }
+    }
+  }
+  

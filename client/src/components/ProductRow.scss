@@ -1,0 +1,116 @@
+@import "../variables";
+
+.product__row {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb; // Light gray border
+  background-color: #ffffff; // White background
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #f9fafb; // Light gray on hover
+  }
+
+  .product {
+    display: flex;
+    align-items: center;
+    gap: 1rem; 
+
+    img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 8px; // Rounded corners for the image
+    }
+
+    .data {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem; 
+
+      span {
+        font-size: 1rem;
+        color: #374151;
+
+        &:first-child {
+          font-weight: bold; 
+        }
+      }
+    }
+  }
+
+  td {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: #374151; // Dark slate gray for text color
+
+    &.price {
+      color: $primary-color; // Use the primary color for the price
+      font-weight: bold;
+    }
+  }
+
+  .more {
+    position: relative;
+
+    .action {
+      background: none;
+      border: none;
+      padding: .5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #6b7280;
+      font-size: 1.5rem;
+      border-radius: 50%;
+      transition: $transition;
+
+      &:hover {
+        color: $primary-color;
+        background-color: $gray-300;
+      }
+    }
+
+    .options {
+      position: absolute;
+      top: 60%;
+      right: 65%;
+      width: 8rem;
+      background-color: $on-primary-container-color;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      flex-direction: column;
+      z-index: 10;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      .product__row:hover & {
+        display: flex;
+      }
+
+      button {
+        width: 100%;
+        background: none;
+        border: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        color: #374151; // Dark text
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+          background-color: $gray-950;
+          color: $on-primary-color;
+        }
+
+        svg {
+          width: 1.2rem;
+          height: 1.2rem;
+        }
+      }
+    }
+  }
+}
+

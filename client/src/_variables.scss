@@ -1,0 +1,70 @@
+$primary-color: #5F57FF;
+$secondary-color: #f59e0b;
+$primary-container: #131133;
+$secondary-container: #1815466b;
+$on-primary-color: #ffffff;
+$on-secondary-color: #ffffff;
+$on-primary-container-color: #c7d2fe;
+$on-secondary-container-color: #fee2b3;
+$gray-950: #00002E;
+$gray-800: #283547;
+$gray-700: #334155;
+$gray-600: #475569;
+$gray-400: #94a3b8;
+$gray-300: #cbd5e1;
+$gray-200: #e2e8f0;
+$gray-100: #e7ecf1;
+$accent-color :#40303F;
+.dark-mode{
+$primary-color: #8A85FF;
+$secondary-color: #FBBF24;
+$primary-container: #1A183C;
+$secondary-container: #23203D;
+$on-primary-color: #ffffff;
+$on-secondary-color: #ffffff;
+$on-primary-container-color: #E0E7FF;
+$on-secondary-container-color: #FFECB5;
+$gray-950: #101828;
+$gray-800: #1E293B;
+$gray-700: #334155;
+$gray-600: #475569;
+$gray-400: #94A3B8;
+$gray-300: #CBD5E1;
+$gray-200: #E2E8F0;
+$gray-100: #F1F5F9;
+$accent-color: #605065;
+}
+// Font Variables
+$font-family-primary: 'Roboto', sans-serif;
+$font-family-secondary: 'Arial', sans-serif;
+
+$font-size-sm: 0.875rem;  
+$font-size-md: 1rem;      
+$font-size-lg: 1.25rem;   
+$font-size-xl: 1.5rem;    
+$font-size-xxl: 2rem;     
+
+// Spacing Variables
+$spacing-xs: 0.25rem;    
+$spacing-sm: 0.5rem;     
+$spacing-md: 1rem;       
+$spacing-lg: 1.5rem;     
+$spacing-xl: 2rem;       
+
+// Border Radius
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+
+// Shadows
+$box-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+$box-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.1);
+$box-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.1);
+
+// Transitions
+$transition: all 0.3s ease;
+
+// Z-index
+$z-index-dropdown: 1000;
+$z-index-modal: 1050;
+$z-index-tooltip: 1070;

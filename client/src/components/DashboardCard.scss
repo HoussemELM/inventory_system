@@ -1,0 +1,80 @@
+@import '../variables';
+.dashboard__card {
+  width: 100%;
+  border-radius: 10px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: 1rem 0.6rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.459);
+  gap: 0.2rem;
+  header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    .title {
+      font-weight: 600;
+    }
+    .percentage {
+      width: 3.5rem;
+      height: 3.5rem;
+      position: relative;
+      .CircularProgressbar {
+        width: 100%;
+        position: relative;
+        .CircularProgressbar-path {
+          stroke: $secondary-color; // Using your defined secondary color
+          stroke-width: 8px;
+          transition: stroke-dashoffset 0.5s ease 0s;
+        }
+        .CircularProgressbar-trail {
+          stroke: rgba(0, 0, 0, 0.1);
+          stroke-width: 8px;
+        }
+        .CircularProgressbar-text {
+          display: none;
+        }
+      }
+      .text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: .9rem;
+        color: $primary-color;
+        font-weight: bold;
+      }
+    }
+  }
+  .total {
+    color: $primary-color;
+    font-size: 1.4rem;
+  }
+  footer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  @media screen and (max-width: 600px) {
+    padding: 0.4rem;
+    gap: 0.6rem;
+    justify-content: center;
+    .title {
+      font-size: 1.1rem;
+    }
+    .total {
+      font-size: 1.4rem;
+    }
+    .percentage {
+      width: 2.5rem;
+      height: 2.5rem;
+      .text {
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
